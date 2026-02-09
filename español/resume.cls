@@ -41,6 +41,8 @@
 
 \usepackage{graphicx} % Required for including images
 
+\usepackage{needspace} % Required for preventing page breaks in sections
+
 \pagestyle{empty} % Suppress headers and footers on all pages
 
 %----------------------------------------------------------------------------------------
@@ -120,10 +122,12 @@
 
 % Defines the rSection environment for the major sections within the CV
 \newenvironment{rSection}[1]{ % The single parameter is for the section title
+	\needspace{4\baselineskip} % Ensure at least 4 lines of space before starting section
 	\medskip % Vertical whitespace
 	\MakeUppercase{\textbf{#1}} % Section title
 	\medskip % Vertical whitespace
 	\hrule % Horizontal rule
+	\nopagebreak % Prevent page break after section header
 	\begin{list}{}{ % List to indent the entire content of the section
 		\setlength{\leftmargin}{1.5em} % Indent to the left of the list
 	}
@@ -137,11 +141,13 @@
 %----------------------------------------------------------------------------------------
 
 \newenvironment{rSubsection}[4]{ % 4 parameters: company name, year(s) employed, job title and location
+	\needspace{3\baselineskip} % Ensure at least 3 lines of space before starting subsection
 	\textbf{#1} \hfill {#2} % Bold company name and date to the right
 	\ifthenelse{\equal{#3}{}}{}{ % If the third parameter is empty, don't output the job title and location line
 		\\ % Job title and location on a new line
 		\textit{#3} \hfill \textit{#4} % Output job title and location
 	}%
+	\nopagebreak % Prevent page break after subsection header
 	\smallskip % Vertical whitespace
 	\begin{list}{$\cdot$}{\leftmargin=0em} % \cdot used for bullets, no indentation
 		\setlength{\itemsep}{-0.5em} \vspace{-0.5em} % Reduce vertical spacing between items in the list for a tighter look

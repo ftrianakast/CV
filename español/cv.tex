@@ -1,12 +1,15 @@
 \documentclass[spanish]{resume} % Use the custom resume.cls style
-\usepackage[left=0.75in,top=0.6in,right=0.75in,bottom=0.6in]{geometry} % Document margins
+\geometry{left=0.75in,top=0.6in,right=0.75in,bottom=0.6in} % Document margins
 \usepackage[spanish]{babel}
 \usepackage{hyperref}
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0}
+}
 
 \name{Felipe Triana Casta\~neda} % Your name
-\address{Cl. 131a #9-59 \\ Bogot\'a, Colombia} % Your address
-%\address{\url{https://ftrianakast-cedar-14.herokuapp.com/}}
-\address{(+57)~$\cdot$~302~$\cdot$~8454916 \\ ftrianakast@gmail.com} % Your phone number and email
+\address{Gabriel-Max-Strasse 8 \\ 10245 Berl\'in, Alemania} % Your address
+\address{(+49)~$\cdot$~173~$\cdot$~2677903 \\ ftrianakast@gmail.com} % Your phone number and email
 
 
 \begin{document}
@@ -17,7 +20,7 @@
 
 \begin{rSection}{Resumen}
 
-Ingeniero de software con buenas habilidades comunicativas y de trabajo en grupo. Entusiasta en temas de arquitectura de software, ciencia de datos, programci\'on funcional, sistemas distribuidos y teor\'ia de categor\'ias. Como ingeniero de software capaz de definir y llevar a cabo arquitecturas basadas en m\'ultiples frameworks y lenguajes de programaci\'on, y como entusiasta de ciencia de datos estoy familiarizado con t\'ecnicas estad\'isticas, de an\'alisis de redes y de machine learning.
+Staff Software Engineer con m\'as de 12 a\~nos de experiencia construyendo sistemas distribuidos a escala global. Especializado en arquitectura backend, integraci\'on de IA/ML y microservicios usando Java, Scala y frameworks modernos. Liderazgo de proyectos que sirven a cientos de millones de usuarios de eBay globalmente, incluyendo plataformas de mitigaci\'on de fraude y sistemas de mensajer\'ia global. Uso extensivo de herramientas de IA (Claude, ChatGPT, GitHub Copilot) a lo largo del ciclo de desarrollo para maximizar productividad y calidad de c\'odigo. En b\'usqueda de oportunidades remotas para construir sistemas integrados con IA y escalar arquitecturas distribuidas.
 
 \end{rSection}
 
@@ -26,11 +29,12 @@ Ingeniero de software con buenas habilidades comunicativas y de trabajo en grupo
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Intereses}
 
-\item Sistemas distribuidos.
-\item Programaci\'on funcional (Scala, Haskell).
-\item Teor\'ia de Categor\'ias.
-\item Ciencia de datos.
-\item Probabilidad y estad\'istica.
+\item Integraci\'on de IA/ML y aplicaciones de LLM.
+\item Sistemas distribuidos y arquitectura de microservicios.
+\item Prompt engineering y desarrollo asistido por IA.
+\item Escalabilidad de sistemas y optimizaci\'on de rendimiento.
+\item Programaci\'on funcional.
+\item Productividad de desarrolladores y herramientas.
 
 \end{rSection}
 
@@ -40,79 +44,53 @@ Ingeniero de software con buenas habilidades comunicativas y de trabajo en grupo
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Experiencia}
 
-\begin{rSubsection}{eBay}{Mar 2022 - Presente}{Staff Software Engineer}{Berl\'in}
-\item Lider\'e m\'ultiples proyectos para soportar la plataforma de Rewards en Europa.
-\item Creaci\'on de directivas t\'ecnicas y directrices de arquitectura alrededor de la plataforma de Rewards.
-\item Soporte y creaci\'on de microservicios utilizando Java y Scala para el soporte de la plataforma de Rewards en Alemania.
-
-\begin{rSubsection}{eBay}{Nov 2018 - Mar 2022}{Senior Software Engineer}{Berl\'in}
-\item Creaci\'on de una plataforma para el manejo de Rewards al interior de eBay Alemania.
-\item El sistema de Rewards soporta millones de usuarios en Europa y fue creado usando microservicios basados en Scala y Java.
-\item Soporte t\'ecnico de varias iniciativas a nivel global incluyendo pagos, carrito y checkout.
-\item Trabaj\'e con un equipo internacional en la ciudad de Berl\'in coequipando con m\'ultiples individuos de diferentes culturas.
-\item Los microservicios fueron creados utilizando la infraestructura interna de eBay.
-
-
-\begin{rSubsection}{Zalando}{May 2017 - Nov 2018}{Software Engineer}{Berl\'in}
-\item Trabaj\'e en un proyecto llamado Collabary al interior de Zalando. Collabary es una plataforma que conecta influenciadores con empresas que quieran hacer promociones: permite la b\'usqueda de influenciadores, el manejo de campa\~nas y el presupuesto asociado a ellas en Europa.
-\item Ingeniero de software backend usando Java y NodeJS.
-\item En t\'erminos de Java trabaj\'e utilizando Java 8, Spring Boot y Hibernate.
-\item En t\'erminos de NodeJS trabaj\'e utilizando ExpressJS y Sequelize.
-\item Para modelaje de bases de datos utilic\'e Postgres.
-\item En t\'erminos de infraestructura utilic\'e AWS, Docker y una herramienta interna para el manejo de microservicios.
-\item Trabaj\'e con un equipo internacional en la ciudad de Berl\'in coequipando con m\'ultiples individuos de diferentes culturas.
-
-
+\begin{rSubsection}{eBay}{Mar 2022 - Presente}{Staff Software Engineer}{Berl\'in, Alemania}
+\item Liderazgo t\'ecnico de proyectos desde el dise\~no hasta la entrega para la plataforma global de eBay sirviendo a cientos de millones de usuarios
+\item Arquitectura e implementaci\'on de sistema de mensajer\'ia M2M con integraci\'on de servicio ML interno, habilitando comunicaci\'on en tiempo real globalmente (2024)
+\item Liderazgo de iniciativas de reducci\'on de fricci\'on internacional incluyendo Request Shipping, Educational Banner para vendedores, Freight Forwarding y funciones de Contact Seller en Carrito y Checkout (2025)
+\item L\'ider de dominio para 6 aplicaciones AU heredadas, gestionando SLOs, errores de producci\'on y mantenimiento del sistema
+\item Uso extensivo de herramientas de IA (Claude, ChatGPT, GitHub Copilot) para generaci\'on de c\'odigo, discusiones de arquitectura y revisiones de c\'odigo, logrando 75\%+ de flujo de trabajo asistido por IA
+\item Mentor\'ia de ingenieros backend en habilidades t\'ecnicas y mejores pr\'acticas
+\item Stack principal: Java 17+ con Spring Boot, Scala, Kotlin; APIs GraphQL y REST; mensajer\'ia basada en Kafka; infraestructura Kubernetes
 \end{rSubsection}
 
-
-\begin{rSubsection}{Prodigious Latin America}{Marzo 2015 - Abril 2017}{Senior Software Engineer}{Bogot\'a D.C| San Francisco}
-\item Trabajé en tres proyectos como referente técnico: Hewllett Packard, proyecto USANA, proyecto Renault-Nissan.
-\item AEM developer: componentes, workflows y servicios OSGi.
-\item Diseñador de webservices y desarrollador sobre la plataforma Apache Sling.  
-\item Ingeniero Backend usando lenguaje Java.
-\item Experiencia con un equipo internacional de desarrolladores.
+\begin{rSubsection}{eBay}{Nov 2018 - Mar 2022}{Senior Software Engineer}{Berl\'in, Alemania}
+\item Liderazgo del dise\~no t\'ecnico e implementaci\'on de sistema de mitigaci\'on de fraude para la plataforma Rewards, protegiendo a millones de usuarios en Europa (2021-2022)
+\item Co-liderazgo del desarrollo de Rewards Admin Tool, permitiendo gesti\'on escalable de campa\~nas y configuraci\'on para eBay Punkte, recompensas de vendedores y compradores (2022)
+\item Construcci\'on y mantenimiento de microservicios para la plataforma Rewards europea usando Scala y Java, sirviendo a millones de usuarios activos
+\item Contribuci\'on a iniciativas globales de eBay incluyendo pagos, carrito de compras y checkout
+\item Colaboraci\'on con equipos multifuncionales e internacionales en Berl\'in
 \end{rSubsection}
 
-
-\begin{rSubsection}{Aentropico SAS}{Mayo 2014 - Octubre 2014}{CTO}{Bogot\'a D.C | R\'io de Janeiro}
-\item L\'ider tecnol\'ogico de la organizaci\'on. Encargado de dar las directrices de tecnolog\'ia que soportan el negocio.
-\item Dise\~no de un API Rest para el consumo de la plataforma de an\'alisis de datos.
-\item Ingenier\'ia de software utilizando diferentes lenguajes de programaci\'on para llevar acabo la arquitectura mencionada: NodeJS, R y Java.
-\item Desarrollador frontend utilizando Javascript (AngularJS Framework), CSS3 (preprocesador Stylus), HTML5 (motor de templating Jade).
-\item Dise\~no de base de datos utilizando tecnolog\'ia NoSQL (MongoDB).
-\item Ingeniero de infraestructura encargado del despliegue (AWS, Docker, Heroku), de la seguridad (OAuth 2.0) y de la escalabilidad de la plataforma.
-\item Ingeniero de requerimientos. A partir de requerimientos de negocio discernir requerimientos funcionales.
-\item Scrum master. Planeaci\'on de sprints y responsable de fechas de entrega.
+\begin{rSubsection}{Zalando}{May 2017 - Nov 2018}{Software Engineer}{Berl\'in, Alemania}
+\item Ingeniero backend en Collabary, proyecto intrapreneur de r\'apido crecimiento, dise\~nando sistemas pragm\'aticos para crecimiento r\'apido
+\item Construcci\'on de microservicios usando Java 8, Spring Boot, NodeJS y ExpressJS
+\item Dise\~no e implementaci\'on de modelos de base de datos usando PostgreSQL y MySQL
+\item Despliegue de servicios en infraestructura AWS usando Docker y herramientas internas de Zalando
 \end{rSubsection}
 
-%------------------------------------------------
-
-\begin{rSubsection}{Aentropico SAS}{Agosto 2013 - Mayo 2014}{Full Stack Developer}{Bogot\'a D.C | R\'io de Janeiro}
-\item Dise\~no arquitectural de una plataforma que provee herramientas de An\'alisis Predictivo (machine learning) y de algor\'itmica avanzada para cualquier tipo de negocios.
-\item Dise\~no de un API Rest para el consumo de la plataforma de an\'alisis.
-\item Ingenier\'ia de software utilizando diferentes lenguajes de programaci\'on para llevar acabo la arquitectura mencionada: NodeJS, R y Java.
-\item Desarrollador frontend utilizando Javascript (AngularJS Framework), CSS3 (preprocesador Stylus), HTML5 (motor de templating Jade).
-\item Dise\~no de base de datos utilizando tecnolog\'ia NoSQL (MongoDB).
-\item Ingeniero de infraestructura encargado del despliegue (AWS, Docker, Heroku), de la seguridad (OAuth 2.0) y de la escalabilidad de la plataforma.
-\item Ingeniero de requerimientos. A partir de requerimientos de negocio discernir requerimientos funcionales.
-\item Scrum master. Planeaci\'on de sprints y responsable de fechas de entrega.
+\begin{rSubsection}{Prodigious Latin America}{Marzo 2015 - Abril 2017}{Senior Software Engineer}{Bogot\'a, Colombia | San Francisco, EE.UU.}
+\item Ingeniero backend y referente t\'ecnico para proyectos de Hewlett Packard, USANA y Renault-Nissan
+\item Desarrollo de soluciones empresariales usando Java, Adobe Experience Manager y Apache Sling
+\item Colaboraci\'on con grandes equipos internacionales en EE.UU. y Latinoam\'erica
 \end{rSubsection}
 
-%------------------------------------------------
-
-\begin{rSubsection}{IBM}{Agosto 2012 - Diciembre 2012}{Analista T\'ecnico}{Bogot\'a D.C}
-\item Ingeniero de integraci\'on de aplicaciones encargado del levantamiento de requerimientos de integraci\'on e implementaci\'on de los mismos para una empresa del sector bancario. El trabajo estuvo enmarcado dentro de una metodolog\'ia tradicional de desarrollo certificada nivel 5 dentro del modelo de madurez CMMI.
-\item Implementaci\'on de servicios de integraci\'on utilizando la plataforma Websphere Message Broker.
-\item Implementaci\'on de adaptadores Java para aplicaciones legado.
+\begin{rSubsection}{Aentropico SAS}{Agosto 2013 - Diciembre 2014}{CTO \& Full Stack Developer}{Bogot\'a, Colombia | R\'io de Janeiro, Brasil}
+\item L\'ider t\'ecnico y arquitecto para plataforma de an\'alisis predictivo usando machine learning y an\'alisis de datos
+\item Construcci\'on de sistemas backend usando Scala, Akka, Spark, NodeJS y R para procesamiento de datos y anal\'itica
+\item Dise\~no e implementaci\'on de APIs REST, bases de datos NoSQL (MongoDB) y aplicaciones frontend
+\item Gesti\'on de despliegues de infraestructura en AWS, Docker y Heroku con seguridad OAuth 2.0
+\item Liderazgo de ingenier\'ia de requerimientos y Scrum Master para planificaci\'on de sprints y entregas
 \end{rSubsection}
 
-%------------------------------------------------
+\begin{rSubsection}{IBM}{Agosto 2012 - Diciembre 2012}{Analista T\'ecnico}{Bogot\'a, Colombia}
+\item Ingeniero de integraci\'on de aplicaciones para empresa bancaria con metodolog\'ia CMMI Nivel 5
+\item Implementaci\'on de servicios de integraci\'on usando Websphere Message Broker y adaptadores Java
+\end{rSubsection}
 
-\begin{rSubsection}{SoftOne SAS}{Junio 2012 - Agosto 2012}{Desarrollador Freelancer}{Bogot\'a D.C}
-\item Desarrollo de servicios web sobre el framework JEE para el manejo de los canales IVR y Kioskos de una empresa financiera.
-\item Desarrollo de una aplicaci\'on m\'ovil sobre la plataforma J2ME para la distribuci\'on de pedidos.
-\item Los dos proyectos estuvieron enmarcados dentro de una metodolog\'ia \'agil de desarrollo (Scrum).
+\begin{rSubsection}{SoftOne SAS}{Junio 2012 - Agosto 2012}{Desarrollador Freelance}{Bogot\'a, Colombia}
+\item Desarrollo de servicios web usando framework JEE para sistema de gesti\'on IVR
+\item Construcci\'on de aplicaciones m\'oviles usando plataforma J2ME
 \end{rSubsection}
 
 \end{rSection}
@@ -139,10 +117,16 @@ Bachiller Acad\'emico.
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Iniciativas Personales}
 
-\begin{rSubsection}{Bogot\'a Lambda}{January 2016}{Coorganizador}{Bogot\'a D.C}
-\item Coorganizador y promotor de un meetup relacionado con concepts de programaci\'on funcional.
-\item Conferencista en m\'ultiples meetups sobre conceptos de programaci\'on funcional usando Scala y Haskell.
-\item Dise\~nador de ejercicios para practicar conceptos de proframaci\'on funcional usando Scala y Haskell.
+\begin{rSubsection}{Cumbe - Grupo de M\'usica Tradicional Colombiana}{2022 - presente}{Fundador \& M\'usico}{Berl\'in, Alemania}
+\item Fundaci\'on y presentaciones con ensamble de m\'usica tradicional colombiana en Berl\'in
+\item Toco gaita (flauta colombiana), bandola (instrumento de cuerdas colombiano) y guitarra
+\item Actualmente estudiando ambos instrumentos y armon\'ia musical
+\item Puente entre la herencia cultural colombiana y la diversa escena musical de Berl\'in
+\end{rSubsection}
+
+\begin{rSubsection}{Bogot\'a Lambda}{Enero 2016 - Abril 2017}{Coorganizador}{Bogot\'a D.C}
+\item Coorganizador y promotor de meetup sobre programaci\'on funcional
+\item Conferencista sobre conceptos de programaci\'on funcional usando Scala y Haskell
 \end{rSubsection}
 
 \end{rSection}
@@ -154,14 +138,16 @@ Bachiller Acad\'emico.
 \begin{rSection}{Habilidades t\'ecnicas}
 
 \begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
-Arquitectura de Software & SOA (servicios Rest y SOAP), DDD, MDD, patrones de dise\~no \\
-Lenguajes de programaci\'on & Java, Scala, Pyhton, Javascript, Haskell \\
-Librer\'as & Scalaz \\ 
-Frameworks y plataformas & ZIO, Spring, JEE, NodeJS, ExpressJS \\
-Frontend & AngularJS, BackboneJS, CSS3, HTML5, Jade, Stylus, Grunt, Gulp \\
-Protocolos \& APIs & XML, JSON, SOAP, REST \\
-Databases & MySQL, PostgreSQL, MongoDB, Redis, Neo4j \\
-Tools & Maven, SBT, Npm, Git, SVN
+IA \& ML & Integraci\'on de LLM, prompt engineering, desarrollo asistido por IA \\
+Herramientas IA & Claude, ChatGPT, GitHub Copilot (75\%+ flujo de trabajo diario) \\
+Lenguajes de programaci\'on & Java (experto), Scala (experto), Kotlin, Javascript \\
+Frameworks & Spring Boot, ZIO, Scalaz, Vavr, NodeJS, ExpressJS \\
+APIs & REST, GraphQL, SOAP \\
+Bases de datos & Oracle, MongoDB, NuDB, PostgreSQL, MySQL, Redis \\
+Mensajer\'ia \& Streaming & Kafka, arquitecturas orientadas a eventos \\
+Infraestructura & Kubernetes, Docker, AWS \\
+Arquitectura & Microservicios, sistemas distribuidos, SOA, DDD, patrones de dise\~no \\
+Herramientas & Git, Maven, SBT, Gradle, npm \\
 \end{tabular}
 
 \end{rSection}
@@ -185,9 +171,9 @@ Comunicaci\'on & Buena expresi\'on oral y escrita.
 \begin{rSection}{Idiomas}
 
 \begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
-Ingl\'es & Competencia profesional completa. \\
-Alem\'an & Competencia media. \\
-Espa\~nol & Nativo.
+Ingl\'es & Fluido (7+ a\~nos trabajando en ingl\'es) \\
+Alem\'an & Nivel intermedio \\
+Espa\~nol & Nativo
 \end{tabular}
 
 \end{rSection}
@@ -215,27 +201,22 @@ Tema: explorador de visualizaciones, una danza entre nodeJS y D3.js.
 %----------------------------------------------------------------------------------------
 % CURSOS
 %----------------------------------------------------------------------------------------
-\begin{rSection}{Cursos - Conferencias}
+\begin{rSection}{Cursos \& Talleres}
 
-{\bf Coursera, Yale} \hfill {\em May 2021} \\
-Financial Markets
-Este curso provee informaci\'on extensa para gestionar el riesgo y las finanzas, y provee elementos de finanzas conductuales que permiten entender como funciona la industria de valores, seguros y banca.
+{\bf Taller de Computaci\'on Cu\'antica} \hfill {\em 2024} \\
+Taller intensivo de 4 semanas sobre fundamentos de computaci\'on cu\'antica
 
-{\bf Coursera, Standford} \hfill {\em Abril 2016} \\
-Machine Learning.
-Este curso provee una introducción extensa al área de Machine Learning, datamining y reconocimiento de patrones estadísticos. Entre los temas a tratar se pueden encontrat: (i) Supervised learning (parametric/non-parametric algorithms, support vector machines, kernels, redes neuronales). (ii) Unsupervised learning (clustering, dimensionality reduction, recommender systems, deep learning). (iii) Mejores practicas en machine learning(bias/variance theory; procesos de innovación en machine learning e inteligencia artificial).
+{\bf Coursera, Yale} \hfill {\em Mayo 2021} \\
+Financial Markets - Principios de gesti\'on de riesgos y finanzas conductuales
+
+{\bf Coursera, Stanford} \hfill {\em Abril 2016} \\
+Machine Learning - Aprendizaje supervisado/no supervisado, redes neuronales, deep learning y mejores pr\'acticas de ML
 
 {\bf Coursera, \'Ecole Polytechnique F\'ed\'erale de Lausanne} \hfill {\em Mayo 2015} \\
-Principles of Reactive Programming.
-Elementos claves para escribir programas reactivos de una manera componible y la manera de aplicar estos elementos en la construcción de message-driven systems que son escalables y resilentes. 
+Principles of Reactive Programming - Construcci\'on de sistemas orientados a mensajes escalables y resilientes
 
-{\bf Coursera, Escuela Polit\'ecnica Federal de Lausana} \hfill {\em Septiembre 2014} \\
-Functional Programming Principles in Scala.
-Curso sobre temas introductorios y avanzados de programaci\'on funcional usando Scala.
-
-{\bf edX, Universidad de Berkeley, California} \hfill {\em Septiembre 2010} \\
-Artifitial Intelligence.
-Principios de inteligencia artificial.
+{\bf Coursera, \'Ecole Polytechnique F\'ed\'erale de Lausanne} \hfill {\em Septiembre 2014} \\
+Functional Programming Principles in Scala
 
 \end{rSection}
 
