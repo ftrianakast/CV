@@ -30,9 +30,8 @@
 \RequirePackage[dvipsnames]{xcolor}
 \RequirePackage{fontspec}
 \RequirePackage{ragged2e}
-\RequirePackage[a4paper, top=15mm, bottom=15mm, left=17mm, right=17mm]{geometry}
+\RequirePackage[a4paper, top=15mm, bottom=18mm, footskip=8mm, left=17mm, right=17mm]{geometry}
 
-\pagestyle{empty}
 \setlength{\emergencystretch}{2.5em} % Avoid overfull lines, especially without hyphenation patterns
 \tolerance=800
 
@@ -45,6 +44,7 @@
 \definecolor{clay}{HTML}{9A4A24}
 \definecolor{line}{HTML}{E4DED3}
 \definecolor{dash}{HTML}{C8C0B2}
+\definecolor{body}{HTML}{3A3632}
 
 %----------------------------------------------------------------------------------------
 %	FONTS
@@ -54,7 +54,7 @@
 
 \setmainfont{Inter-Regular.ttf}[
 	Path = ../fonts/,
-	BoldFont = Inter-SemiBold.ttf,
+	BoldFont = Inter-Medium.ttf,
 	ItalicFont = Inter-Italic.ttf,
 	BoldItalicFont = Inter-SemiBold.ttf,
 	Scale = 0.94,
@@ -67,11 +67,11 @@
 \newfontfamily\labelfont{Inter-Medium.ttf}[Path = ../fonts/, Scale = 0.94, LetterSpace = 12]
 \newfontfamily\monogramfont{Macondo-Regular.ttf}[Path = ../fonts/]
 
-\AtBeginDocument{\color{ink}\RaggedRight}
+\AtBeginDocument{\color{body}\RaggedRight}
 
 % Bold and emphasis as used throughout the content files
-\renewcommand{\bf}{\bfseries}
-\renewcommand{\em}{\color{muted}\itshape}
+\renewcommand{\bf}{\displayfont\fontsize{11}{13}\selectfont\color{ink}}
+\renewcommand{\em}{\normalfont\small\color{muted}}
 
 % Links: terracotta text
 \newcommand{\weblink}[2]{\href{#1}{\textcolor{clay}{#2}}}
@@ -88,6 +88,8 @@
 \newcommand{\role}[1]{\def\@role{#1}}
 
 \newcommand{\addressSep}{\hspace{0.55em}{\color{dash}\textbullet}\hspace{0.55em}}
+% Separator for inline lists: never breaks before the dot, may break after it
+\newcommand{\interestsep}{\unskip\nobreak\hspace{0.55em}{\color{dash}\textbullet}\hspace{0.55em plus 0.2em}\penalty0\relax}
 
 \let\@addressone\relax
 \let\@addresstwo\relax
@@ -99,28 +101,41 @@
 
 \newcommand{\printaddress}[1]{%
 	\begingroup
-		\def\\{\addressSep}%
-		{\small\color{muted}#1}\par
+		\def\\{\par}%
+		#1\par
 	\endgroup
-	\vspace{1pt}%
 }
 
 \newcommand{\printheader}{%
 	\noindent
-	\begin{minipage}[b]{0.86\textwidth}
-		{\displayfont\fontsize{30}{32}\selectfont\color{ink}\@name\ifx\@nameaccent\empty\else\ {\itshape\color{clay}\@nameaccent}\fi}\par
-		\vspace{7pt}
-		\ifx\@role\empty\else{\mediumfont\small\color{ink}\@role}\par\vspace{5pt}\fi
+	\begin{minipage}[b]{0.66\textwidth}
+		{\displayfont\fontsize{31}{33}\selectfont\color{ink}\@name\ifx\@nameaccent\empty\else\ {\itshape\color{clay}\@nameaccent}\fi}\par
+		\vspace{8pt}
+		\ifx\@role\empty\else{\mediumfont\small\color{ink}\@role}\par\fi
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[b]{0.32\textwidth}
+		\RaggedLeft\footnotesize\color{muted}\linespread{1.25}\selectfont
 		\@ifundefined{@addressone}{}{\printaddress{\@addressone}}%
 		\@ifundefined{@addresstwo}{}{\printaddress{\@addresstwo}}%
 		\@ifundefined{@addressthree}{}{\printaddress{\@addressthree}}%
-	\end{minipage}%
-	\hfill
-	\begin{minipage}[b]{0.12\textwidth}
-		\raggedleft{\monogramfont\fontsize{38}{38}\selectfont\color{clay}FT}
 	\end{minipage}
-	\par\vspace{10pt}%
+	\par\vspace{12pt}%
 }
+
+%----------------------------------------------------------------------------------------
+%	FOOTER: small monogram, name and page number
+%----------------------------------------------------------------------------------------
+
+\RequirePackage{lastpage}
+\def\ps@cvfooter{%
+	\let\@oddhead\@empty\let\@evenhead\@empty
+	\def\@oddfoot{\footnotesize\color{muted}%
+		{\monogramfont\color{clay}FT}\hspace{0.6em}\@name\ifx\@nameaccent\empty\else\ \@nameaccent\fi
+		\hfill{\addfontfeatures{Numbers=Monospaced}\thepage\,/\,\pageref*{LastPage}}}%
+	\let\@evenfoot\@oddfoot
+}
+\pagestyle{cvfooter}
 
 \let\ori@document=\document
 \renewcommand{\document}{%
@@ -158,7 +173,7 @@
 		\setlength{\parsep}{2pt}%
 		\renewcommand{\makelabel}[1]{\hfil##1}%
 	}
-	\item[\sectionlabel{#1}]%
+	\item[\sectionlabel{#1}]\RaggedRight%
 }{%
 	\end{list}%
 	\vspace{2pt}%
@@ -171,9 +186,9 @@
 % {company}{dates}{title}{location}
 \newenvironment{rSubsection}[4]{%
 	\needspace{4\baselineskip}%
-	{\bfseries #1}\hfill{\small\color{muted}#2}%
+	{\displayfont\fontsize{12}{14}\selectfont\color{ink}#1}\hfill{\small\color{muted}#2}%
 	\ifthenelse{\equal{#3}{}}{}{%
-		\\[1pt]{\serifitalic\color{ink}#3}\hfill{\small\color{muted}#4}%
+		\\[1pt]{\serifitalic\color{muted}#3}\hfill{\small\color{muted}#4}%
 	}%
 	\nopagebreak
 	\begin{list}{{\color{dash}---}}{%
