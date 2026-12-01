@@ -1,16 +1,19 @@
-\documentclass[spanish]{resume}
+\documentclass{resume}
 
-\geometry{left=0.75in,top=0.6in,right=0.75in,bottom=0.6in}
-\usepackage[spanish]{babel}
+\usepackage[english]{babel}
 \usepackage{hyperref}
 \hypersetup{
     colorlinks=false,
-    pdfborder={0 0 0}
+    pdfborder={0 0 0},
+    pdftitle={Felipe Triana Castañeda --- CV},
+    pdfauthor={Felipe Triana Castañeda}
 }
 
-\name{Felipe Triana Casta\~neda}
+\name{Felipe Triana}
+\nameaccent{Castañeda}
+\role{Staff Software Engineer\addressSep Distributed systems \& AI}
 \address{Gabriel-Max-Strasse 8 \\ 10245 Berlin, Germany}
-\address{(+49)~$\cdot$~173~$\cdot$~2677903 \\ ftrianakast@gmail.com \\ \href{https://ftrianakast.github.io/}{ftrianakast.github.io}}
+\address{(+49)~$\cdot$~173~$\cdot$~2677903 \\ ftrianakast@gmail.com \\ \weblink{https://ftrianakast.github.io/}{ftrianakast.github.io}}
 
 
 \begin{document}
@@ -126,11 +129,12 @@ Thesis SkinHealth, a system for autodetection of skin diseases using the Ontolog
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Personal Initiatives}
 
-\begin{rSubsection}{Cumbe - Colombian Traditional Music Group}{2022 - present}{Founder \& Musician}{Berlin, Germany}
+\begin{rSubsection}{\weblink{https://cumbe-music.github.io/}{Cumbé} --- Colombian traditional music ensemble}{2022 - present}{Founder \& Musician}{Berlin, Germany}
 \item Founded and perform with Colombian traditional music ensemble in Berlin
 \item Play gaita (Colombian flute), bandola (Colombian string instrument), and guitar
 \item Currently studying both instruments and music harmony
 \item Bridge Colombian cultural heritage with Berlin's diverse music scene
+\item Website: \weblink{https://cumbe-music.github.io/}{cumbe-music.github.io}
 \end{rSubsection}
 
 \begin{rSubsection}{Bogot\'a Lambda}{January 2016 - April 2017}{Coorganizer}{Bogot\'a D.C}
@@ -147,7 +151,7 @@ Thesis SkinHealth, a system for autodetection of skin diseases using the Ontolog
 
 \begin{rSection}{Technical skills}
 
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
+\begin{tabular}[t]{ @{} >{\bfseries\raggedright}p{3.4cm} @{\hspace{2ex}} >{\raggedright\arraybackslash}p{\dimexpr\linewidth-3.4cm-2ex\relax} @{} }
 AI \& ML & LLM integration, prompt engineering, AI-augmented development \\
 AI Tools & Claude, ChatGPT, GitHub Copilot (75\%+ daily workflow) \\
 Programming languages & Java (expert), Scala (expert), Kotlin, Javascript \\
@@ -159,20 +163,11 @@ Infrastructure & Kubernetes, Docker, AWS \\
 Architecture & Microservices, distributed systems, SOA, DDD, design patterns \\
 Tools & Git, Maven, SBT, Gradle, npm \\
 
-\end{tabular}
-
-\end{rSection}
-
-%----------------------------------------------------------------------------------------
-% PROJECT MANAGEMENT SKILLS
-%----------------------------------------------------------------------------------------
-\begin{rSection}{Project management skills}
-
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
 Methodologies & Scrum, Kanban. \\
 \end{tabular}
 
 \end{rSection}
+
 
 
 %----------------------------------------------------------------------------------------
@@ -180,7 +175,7 @@ Methodologies & Scrum, Kanban. \\
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Languages}
 
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
+\begin{tabular}[t]{ @{} >{\bfseries\raggedright}p{3.4cm} @{\hspace{2ex}} >{\raggedright\arraybackslash}p{\dimexpr\linewidth-3.4cm-2ex\relax} @{} }
 English & Fluent (7+ years working in English)  \\
 German & Intermediate  \\
 Spanish & Native

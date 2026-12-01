@@ -35,7 +35,13 @@ export PATH="/Library/TeX/texbin:$PATH"
 
 ## Generating PDFs
 
-### Compile all versions
+### Compile all versions at once
+
+```bash
+./build.sh
+```
+
+### Compile a single version
 
 ```bash
 # English
@@ -58,12 +64,16 @@ cd english && /Library/TeX/texbin/xelatex cv.tex
 
 Each language directory contains:
 - `cv.tex` - Main CV document
-- `resume.cls` - LaTeX class file with formatting
+- `resume.cls` - LaTeX class file with formatting (identical in all three folders)
 - `cv.pdf` - Generated PDF output
+
+`fonts/` holds static instances of Fraunces, Inter and Macondo (SIL Open Font License, see `OFL-*.txt`), the same typefaces as ftrianakast.github.io.
 
 ## Features
 
-- Clean, minimalist black and white design
+- Matches the look of ftrianakast.github.io: Fraunces + Inter, warm greys and one terracotta accent, FT monogram
+- Editorial layout: numbered section labels on the left, content on the right, hairline separators
+- A4 paper
 - Improved page break handling to prevent sections from being cut off
 - Consistent formatting across all languages
 - ATS-friendly format

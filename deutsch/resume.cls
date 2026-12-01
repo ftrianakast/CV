@@ -1,136 +1,191 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Medium Length Professional CV - RESUME CLASS FILE
+% Felipe Triana Castañeda — CV class
 %
-% This template has been downloaded from:
-% http://www.LaTeXTemplates.com
+% Styled to match ftrianakast.github.io: warm paper tones, Fraunces for
+% display type, Inter for text, one terracotta accent, editorial rows
+% (label on the left, content on the right) separated by hairlines.
 %
-% This class file defines the structure and design of the template. 
+% Compile with XeLaTeX. Fonts are loaded from ../fonts (SIL OFL 1.1).
 %
-% Original header:
-% Copyright (C) 2010 by Trey Hunner
-%
-% Copying and distribution of this file, with or without modification,
-% are permitted in any medium without royalty provided the copyright
-% notice and this notice are preserved. This file is offered as-is,
-% without any warranty.
-%
-% Created by Trey Hunner and modified by www.LaTeXTemplates.com
-%
+% Based on the "Medium Length Professional CV" class by Trey Hunner
+% (http://www.LaTeXTemplates.com). Copying and distribution of this file,
+% with or without modification, are permitted in any medium without
+% royalty provided the copyright notice and this notice are preserved.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\ProvidesClass{resume}[2010/07/10 v0.9 Resume class]
+\ProvidesClass{resume}[2026/12/01 v4.0 Site-matched resume class]
 
-\LoadClass[11pt,letterpaper]{article} % Font size and paper type
-
-\usepackage[parfill]{parskip} % Remove paragraph indentation
-\usepackage{array} % Required for boldface (\bf and \bfseries) tabular columns
-\usepackage{ifthen} % Required for ifthenelse statements
-\usepackage{needspace} % Required for preventing page breaks in sections
-
-\pagestyle{empty} % Suppress page numbers
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
+\ProcessOptions\relax
+\LoadClass[10pt]{article}
 
 %----------------------------------------------------------------------------------------
-%	HEADINGS COMMANDS: Commands for printing name and address
+%	PACKAGES
 %----------------------------------------------------------------------------------------
 
-\def \name#1{\def\@name{#1}} % Defines the \name command to set name
-\def \@name {} % Sets \@name to empty by default
+\RequirePackage[parfill]{parskip}
+\RequirePackage{array}
+\RequirePackage{ifthen}
+\RequirePackage{needspace}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{fontspec}
+\RequirePackage{ragged2e}
+\RequirePackage[a4paper, top=15mm, bottom=15mm, left=17mm, right=17mm]{geometry}
 
-\def \addressSep {$\diamond$} % Set default address separator to a diamond
+\pagestyle{empty}
+\setlength{\emergencystretch}{2.5em} % Avoid overfull lines, especially without hyphenation patterns
+\tolerance=800
 
-% One, two or three address lines can be specified 
-\let \@addressone \relax
-\let \@addresstwo \relax
-\let \@addressthree \relax
+%----------------------------------------------------------------------------------------
+%	COLORS (same tokens as the website)
+%----------------------------------------------------------------------------------------
 
-% \address command can be used to set the first, second, and third address (last 2 optional)
-\def \address #1{
-  \@ifundefined{@addresstwo}{
-    \def \@addresstwo {#1}
-  }{
-  \@ifundefined{@addressthree}{
-  \def \@addressthree {#1}
-  }{
-     \def \@addressone {#1}
-  }}
+\definecolor{ink}{HTML}{161514}
+\definecolor{muted}{HTML}{6B665E}
+\definecolor{clay}{HTML}{9A4A24}
+\definecolor{line}{HTML}{E4DED3}
+\definecolor{dash}{HTML}{C8C0B2}
+
+%----------------------------------------------------------------------------------------
+%	FONTS
+%----------------------------------------------------------------------------------------
+
+\defaultfontfeatures{Ligatures=TeX}
+
+\setmainfont{Inter-Regular.ttf}[
+	Path = ../fonts/,
+	BoldFont = Inter-SemiBold.ttf,
+	ItalicFont = Inter-Italic.ttf,
+	BoldItalicFont = Inter-SemiBold.ttf,
+	Scale = 0.94,
+]
+\setsansfont{Inter-Regular.ttf}[Path = ../fonts/, BoldFont = Inter-SemiBold.ttf, ItalicFont = Inter-Italic.ttf, Scale = 0.94]
+
+\newfontfamily\displayfont{Fraunces-Regular.ttf}[Path = ../fonts/, ItalicFont = Fraunces-LightItalic.ttf]
+\newfontfamily\serifitalic{Fraunces-Italic.ttf}[Path = ../fonts/]
+\newfontfamily\mediumfont{Inter-Medium.ttf}[Path = ../fonts/, Scale = 0.94]
+\newfontfamily\labelfont{Inter-Medium.ttf}[Path = ../fonts/, Scale = 0.94, LetterSpace = 12]
+\newfontfamily\monogramfont{Macondo-Regular.ttf}[Path = ../fonts/]
+
+\AtBeginDocument{\color{ink}\RaggedRight}
+
+% Bold and emphasis as used throughout the content files
+\renewcommand{\bf}{\bfseries}
+\renewcommand{\em}{\color{muted}\itshape}
+
+% Links: terracotta text
+\newcommand{\weblink}[2]{\href{#1}{\textcolor{clay}{#2}}}
+
+%----------------------------------------------------------------------------------------
+%	HEADER: NAME, ROLE, CONTACT
+%----------------------------------------------------------------------------------------
+
+\def\@name{}
+\def\@nameaccent{}
+\def\@role{}
+\newcommand{\name}[1]{\def\@name{#1}}
+\newcommand{\nameaccent}[1]{\def\@nameaccent{#1}}
+\newcommand{\role}[1]{\def\@role{#1}}
+
+\newcommand{\addressSep}{\hspace{0.55em}{\color{dash}\textbullet}\hspace{0.55em}}
+
+\let\@addressone\relax
+\let\@addresstwo\relax
+\let\@addressthree\relax
+\newcommand{\address}[1]{%
+	\@ifundefined{@addressone}{\def\@addressone{#1}}{%
+		\@ifundefined{@addresstwo}{\def\@addresstwo{#1}}{\def\@addressthree{#1}}}%
 }
 
-% \printaddress is used to style an address line (given as input)
-\def \printaddress #1{
-  \begingroup
-    \def \\ {\addressSep\ }
-    \centerline{#1}
-  \endgroup
-  \par
-  \addressskip
+\newcommand{\printaddress}[1]{%
+	\begingroup
+		\def\\{\addressSep}%
+		{\small\color{muted}#1}\par
+	\endgroup
+	\vspace{1pt}%
 }
 
-% \printname is used to print the name as a page header
-\def \printname {
-  \begingroup
-    \hfil{\MakeUppercase{\namesize\bf \@name}}\hfil
-    \nameskip\break
-  \endgroup
+\newcommand{\printheader}{%
+	\noindent
+	\begin{minipage}[b]{0.86\textwidth}
+		{\displayfont\fontsize{30}{32}\selectfont\color{ink}\@name\ifx\@nameaccent\empty\else\ {\itshape\color{clay}\@nameaccent}\fi}\par
+		\vspace{7pt}
+		\ifx\@role\empty\else{\mediumfont\small\color{ink}\@role}\par\vspace{5pt}\fi
+		\@ifundefined{@addressone}{}{\printaddress{\@addressone}}%
+		\@ifundefined{@addresstwo}{}{\printaddress{\@addresstwo}}%
+		\@ifundefined{@addressthree}{}{\printaddress{\@addressthree}}%
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[b]{0.12\textwidth}
+		\raggedleft{\monogramfont\fontsize{38}{38}\selectfont\color{clay}FT}
+	\end{minipage}
+	\par\vspace{10pt}%
 }
-
-%----------------------------------------------------------------------------------------
-%	PRINT THE HEADING LINES
-%----------------------------------------------------------------------------------------
 
 \let\ori@document=\document
-\renewcommand{\document}{
-  \ori@document  % Begin document
-  \printname % Print the name specified with \name
-  \@ifundefined{@addressone}{}{ % Print the first address if specified
-    \printaddress{\@addressone}}
-  \@ifundefined{@addresstwo}{}{ % Print the second address if specified
-    \printaddress{\@addresstwo}}
-     \@ifundefined{@addressthree}{}{ % Print the third address if specified
-    \printaddress{\@addressthree}}
+\renewcommand{\document}{%
+	\ori@document
+	\printheader
 }
 
 %----------------------------------------------------------------------------------------
-%	SECTION FORMATTING
+%	SECTIONS: editorial rows (label | content) separated by hairlines
 %----------------------------------------------------------------------------------------
 
-% Defines the rSection environment for the large sections within the CV
-\newenvironment{rSection}[1]{ % 1 input argument - section name
-  \needspace{4\baselineskip} % Ensure at least 4 lines of space before starting section
-  \sectionskip
-  \MakeUppercase{\bf #1} % Section title
-  \sectionlineskip
-  \hrule % Horizontal line
-  \nopagebreak % Prevent page break after section header
-  \begin{list}{}{ % List for each individual item in the section
-    \setlength{\leftmargin}{1.5em} % Margin within the section
-  }
-  \item[]
-}{
-  \end{list}
+\newlength{\labelcolumn}
+\setlength{\labelcolumn}{3.2cm}
+\newcounter{rsection}
+
+\newcommand{\sectionlabel}[1]{%
+	\smash{\parbox[t]{\dimexpr\labelcolumn-0.4cm\relax}{\raggedright
+		\labelfont\fontsize{7.2}{9.5}\selectfont
+		{\color{clay}\ifnum\value{rsection}<10 0\fi\arabic{rsection}}\hspace{0.5em}{\color{muted}\MakeUppercase{#1}}}}%
+}
+
+\newenvironment{rSection}[1]{%
+	\stepcounter{rsection}%
+	\needspace{5\baselineskip}%
+	\par\vspace{6pt}%
+	{\color{line}\hrule height 0.5pt}%
+	\vspace{9pt}%
+	\begin{list}{{\color{dash}---}}{%
+		\setlength{\leftmargin}{\labelcolumn}%
+		\setlength{\labelwidth}{\dimexpr\labelcolumn-0.4cm\relax}%
+		\setlength{\labelsep}{0.4cm}%
+		\setlength{\topsep}{0pt}%
+		\setlength{\partopsep}{0pt}%
+		\setlength{\itemsep}{1.5pt}%
+		\setlength{\parsep}{2pt}%
+		\renewcommand{\makelabel}[1]{\hfil##1}%
+	}
+	\item[\sectionlabel{#1}]%
+}{%
+	\end{list}%
+	\vspace{2pt}%
 }
 
 %----------------------------------------------------------------------------------------
-%	WORK EXPERIENCE FORMATTING
+%	SUBSECTIONS: roles and projects
 %----------------------------------------------------------------------------------------
 
-\newenvironment{rSubsection}[4]{ % 4 input arguments - company name, year(s) employed, job title and location
- \needspace{3\baselineskip} % Ensure at least 3 lines of space before starting subsection
- {\bf #1} \hfill {#2} % Bold company name and date on the right
- \ifthenelse{\equal{#3}{}}{}{ % If the third argument is not specified, don't print the job title and location line
-  \\
-  {\em #3} \hfill {\em #4} % Italic job title and location
-  }\nopagebreak % Prevent page break after subsection header
-  \smallskip
-  \begin{list}{$\cdot$}{\leftmargin=0em} % \cdot used for bullets, no indentation
-   \itemsep -0.5em \vspace{-0.5em} % Compress items in list together for aesthetics
-  }{
-  \end{list}
-  \vspace{0.5em} % Some space after the list of bullet points
+% {company}{dates}{title}{location}
+\newenvironment{rSubsection}[4]{%
+	\needspace{4\baselineskip}%
+	{\bfseries #1}\hfill{\small\color{muted}#2}%
+	\ifthenelse{\equal{#3}{}}{}{%
+		\\[1pt]{\serifitalic\color{ink}#3}\hfill{\small\color{muted}#4}%
+	}%
+	\nopagebreak
+	\begin{list}{{\color{dash}---}}{%
+		\setlength{\leftmargin}{1.5em}%
+		\setlength{\labelwidth}{1.2em}%
+		\setlength{\labelsep}{0.3em}%
+		\setlength{\topsep}{3pt}%
+		\setlength{\itemsep}{1pt}%
+		\setlength{\parsep}{0pt}%
+		\renewcommand{\makelabel}[1]{##1\hfil}%
+	}
+}{%
+	\end{list}%
+	\vspace{6pt}%
 }
-
-% The below commands define the whitespace after certain things in the document - they can be \smallskip, \medskip or \bigskip
-\def\namesize{\huge} % Size of the name at the top of the document
-\def\addressskip{\smallskip} % The space between the two address (or phone/email) lines
-\def\sectionlineskip{\medskip} % The space above the horizontal line for each section 
-\def\nameskip{\bigskip} % The space after your name at the top
-\def\sectionskip{\medskip} % The space after the heading section
