@@ -1,157 +1,191 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Medium Length Professional CV
-% LaTeX Class
-% Version 3.0 (December 17, 2022)
+% Felipe Triana Castañeda — CV class
 %
-% This template has been downloaded from:
-% http://www.LaTeXTemplates.com
+% Styled to match ftrianakast.github.io: warm paper tones, Fraunces for
+% display type, Inter for text, one terracotta accent, editorial rows
+% (label on the left, content on the right) separated by hairlines.
 %
-% Original header:
-% Copyright (C) 2010 by Trey Hunner
+% Compile with XeLaTeX. Fonts are loaded from ../fonts (SIL OFL 1.1).
 %
-% Copying and distribution of this file, with or without modification,
-% are permitted in any medium without royalty provided the copyright
-% notice and this notice are preserved. This file is offered as-is,
-% without any warranty.
-%
-% Created by Trey Hunner and modified by www.LaTeXTemplates.com
-%
+% Based on the "Medium Length Professional CV" class by Trey Hunner
+% (http://www.LaTeXTemplates.com). Copying and distribution of this file,
+% with or without modification, are permitted in any medium without
+% royalty provided the copyright notice and this notice are preserved.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%----------------------------------------------------------------------------------------
-%	CLASS CONFIGURATION
-%----------------------------------------------------------------------------------------
+\ProvidesClass{resume}[2026/12/01 v4.0 Site-matched resume class]
 
-\ProvidesClass{resume}[2022/12/17 v3.0 Resume class]
-
-\DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}} % Pass through any options to the base class
-\ProcessOptions\relax % Process given options
-
-\LoadClass{article} % Load the base class
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
+\ProcessOptions\relax
+\LoadClass[10pt]{article}
 
 %----------------------------------------------------------------------------------------
-%	REQUIRED PACKAGES AND MISC CONFIGURATIONS
+%	PACKAGES
 %----------------------------------------------------------------------------------------
 
-\usepackage[parfill]{parskip} % Remove paragraph indentation
+\RequirePackage[parfill]{parskip}
+\RequirePackage{array}
+\RequirePackage{ifthen}
+\RequirePackage{needspace}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{fontspec}
+\RequirePackage{ragged2e}
+\RequirePackage[a4paper, top=15mm, bottom=15mm, left=17mm, right=17mm]{geometry}
 
-\usepackage{array} % Required for bold tabular columns
-
-\usepackage{ifthen} % Required for ifthenelse statements
-
-\usepackage{graphicx} % Required for including images
-
-\usepackage{needspace} % Required for preventing page breaks in sections
-
-\pagestyle{empty} % Suppress headers and footers on all pages
+\pagestyle{empty}
+\setlength{\emergencystretch}{2.5em} % Avoid overfull lines, especially without hyphenation patterns
+\tolerance=800
 
 %----------------------------------------------------------------------------------------
-%	MARGINS
+%	COLORS (same tokens as the website)
 %----------------------------------------------------------------------------------------
 
-\usepackage{geometry} % Required for adjusting page dimensions and margins
+\definecolor{ink}{HTML}{161514}
+\definecolor{muted}{HTML}{6B665E}
+\definecolor{clay}{HTML}{9A4A24}
+\definecolor{line}{HTML}{E4DED3}
+\definecolor{dash}{HTML}{C8C0B2}
 
-\geometry{
-	top=0.6in, % Top margin
-	bottom=0.6in, % Bottom margin
-	left=0.75in, % Left margin
-	right=0.75in, % Right margin
-	%showframe, % Uncomment to show how the type block is set on the page
+%----------------------------------------------------------------------------------------
+%	FONTS
+%----------------------------------------------------------------------------------------
+
+\defaultfontfeatures{Ligatures=TeX}
+
+\setmainfont{Inter-Regular.ttf}[
+	Path = ../fonts/,
+	BoldFont = Inter-SemiBold.ttf,
+	ItalicFont = Inter-Italic.ttf,
+	BoldItalicFont = Inter-SemiBold.ttf,
+	Scale = 0.94,
+]
+\setsansfont{Inter-Regular.ttf}[Path = ../fonts/, BoldFont = Inter-SemiBold.ttf, ItalicFont = Inter-Italic.ttf, Scale = 0.94]
+
+\newfontfamily\displayfont{Fraunces-Regular.ttf}[Path = ../fonts/, ItalicFont = Fraunces-LightItalic.ttf]
+\newfontfamily\serifitalic{Fraunces-Italic.ttf}[Path = ../fonts/]
+\newfontfamily\mediumfont{Inter-Medium.ttf}[Path = ../fonts/, Scale = 0.94]
+\newfontfamily\labelfont{Inter-Medium.ttf}[Path = ../fonts/, Scale = 0.94, LetterSpace = 12]
+\newfontfamily\monogramfont{Macondo-Regular.ttf}[Path = ../fonts/]
+
+\AtBeginDocument{\color{ink}\RaggedRight}
+
+% Bold and emphasis as used throughout the content files
+\renewcommand{\bf}{\bfseries}
+\renewcommand{\em}{\color{muted}\itshape}
+
+% Links: terracotta text
+\newcommand{\weblink}[2]{\href{#1}{\textcolor{clay}{#2}}}
+
+%----------------------------------------------------------------------------------------
+%	HEADER: NAME, ROLE, CONTACT
+%----------------------------------------------------------------------------------------
+
+\def\@name{}
+\def\@nameaccent{}
+\def\@role{}
+\newcommand{\name}[1]{\def\@name{#1}}
+\newcommand{\nameaccent}[1]{\def\@nameaccent{#1}}
+\newcommand{\role}[1]{\def\@role{#1}}
+
+\newcommand{\addressSep}{\hspace{0.55em}{\color{dash}\textbullet}\hspace{0.55em}}
+
+\let\@addressone\relax
+\let\@addresstwo\relax
+\let\@addressthree\relax
+\newcommand{\address}[1]{%
+	\@ifundefined{@addressone}{\def\@addressone{#1}}{%
+		\@ifundefined{@addresstwo}{\def\@addresstwo{#1}}{\def\@addressthree{#1}}}%
 }
 
-%----------------------------------------------------------------------------------------
-%	NAME AND ADDRESS COMMANDS
-%----------------------------------------------------------------------------------------
-
-\newcommand{\name}[1]{\renewcommand{\name}{#1}} % Defines the \name command to set the user's name
-
-\newcommand{\addressSep}{$\diamond$} % Set default address separator to a diamond symbol
-
-% One, two or three address lines can be specified
-\let \@addressone \relax
-\let \@addresstwo \relax
-\let \@addressthree \relax
-
-% The \address command is used to set the first, second and third address lines (the last 2 are optional)
-\newcommand{\address}[1]{
-	\@ifundefined{@addressone}{ % If the first address line has not been set yet, set it
-		\def \@addressone {#1}
-	}{
-		\@ifundefined{@addresstwo}{ % If the second address line has not been set yet, set it
-			\def \@addresstwo {#1}
-		}{ % Otherwise, set the third address line
-			\def \@addressthree {#1}
-		}%
-	}
-}
-
-% \printaddress is used to style an address line (provided in the single parameter to the command)
-\newcommand{\printaddress}[1]{
+\newcommand{\printaddress}[1]{%
 	\begingroup
-		\def \\ {\addressSep\ } % Redefine newlines (\\) to the address separator symbol so multiple lines of each address are output as a single line
-		\centerline{#1} % Output the centered address line
+		\def\\{\addressSep}%
+		{\small\color{muted}#1}\par
 	\endgroup
-	\par % End the paragraph to ensure correct spacing between lines
-	\smallskip % Vertical whitespace between address lines
+	\vspace{1pt}%
 }
 
-% \printname is used to output the user's name in a large size
-\newcommand{\printname}{
-	\begingroup
-		\hfil{\MakeUppercase{\huge\bfseries\name}}\hfil % Style and output the user's name
-		\bigskip\break % Vertical whitespace below name
-	\endgroup
+\newcommand{\printheader}{%
+	\noindent
+	\begin{minipage}[b]{0.86\textwidth}
+		{\displayfont\fontsize{30}{32}\selectfont\color{ink}\@name\ifx\@nameaccent\empty\else\ {\itshape\color{clay}\@nameaccent}\fi}\par
+		\vspace{7pt}
+		\ifx\@role\empty\else{\mediumfont\small\color{ink}\@role}\par\vspace{5pt}\fi
+		\@ifundefined{@addressone}{}{\printaddress{\@addressone}}%
+		\@ifundefined{@addresstwo}{}{\printaddress{\@addresstwo}}%
+		\@ifundefined{@addressthree}{}{\printaddress{\@addressthree}}%
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[b]{0.12\textwidth}
+		\raggedleft{\monogramfont\fontsize{38}{38}\selectfont\color{clay}FT}
+	\end{minipage}
+	\par\vspace{10pt}%
+}
+
+\let\ori@document=\document
+\renewcommand{\document}{%
+	\ori@document
+	\printheader
 }
 
 %----------------------------------------------------------------------------------------
-%	OUTPUT THE NAME & ADDRESS LINES AUTOMATICALLY
+%	SECTIONS: editorial rows (label | content) separated by hairlines
 %----------------------------------------------------------------------------------------
 
-\let\ori@document=\document % Store the original \document command
-\renewcommand{\document}{
-	\ori@document  % Output the original \document command but add to it below
-	\printname % Output the user's name
-	\@ifundefined{@addressone}{}{\printaddress{\@addressone}} % Output the first address if specified
-	\@ifundefined{@addresstwo}{}{\printaddress{\@addresstwo}} % Output the second address if specified
-	\@ifundefined{@addressthree}{}{\printaddress{\@addressthree}} % Output the third address if specified
+\newlength{\labelcolumn}
+\setlength{\labelcolumn}{3.2cm}
+\newcounter{rsection}
+
+\newcommand{\sectionlabel}[1]{%
+	\smash{\parbox[t]{\dimexpr\labelcolumn-0.4cm\relax}{\raggedright
+		\labelfont\fontsize{7.2}{9.5}\selectfont
+		{\color{clay}\ifnum\value{rsection}<10 0\fi\arabic{rsection}}\hspace{0.5em}{\color{muted}\MakeUppercase{#1}}}}%
 }
 
-%----------------------------------------------------------------------------------------
-%	SECTION FORMATTING
-%----------------------------------------------------------------------------------------
-
-% Defines the rSection environment for the major sections within the CV
-\newenvironment{rSection}[1]{ % The single parameter is for the section title
-	\needspace{4\baselineskip} % Ensure at least 4 lines of space before starting section
-	\medskip % Vertical whitespace
-	\MakeUppercase{\textbf{#1}} % Section title
-	\medskip % Vertical whitespace
-	\hrule % Horizontal rule
-	\nopagebreak % Prevent page break after section header
-	\begin{list}{}{ % List to indent the entire content of the section
-		\setlength{\leftmargin}{1.5em} % Indent to the left of the list
+\newenvironment{rSection}[1]{%
+	\stepcounter{rsection}%
+	\needspace{5\baselineskip}%
+	\par\vspace{6pt}%
+	{\color{line}\hrule height 0.5pt}%
+	\vspace{9pt}%
+	\begin{list}{{\color{dash}---}}{%
+		\setlength{\leftmargin}{\labelcolumn}%
+		\setlength{\labelwidth}{\dimexpr\labelcolumn-0.4cm\relax}%
+		\setlength{\labelsep}{0.4cm}%
+		\setlength{\topsep}{0pt}%
+		\setlength{\partopsep}{0pt}%
+		\setlength{\itemsep}{1.5pt}%
+		\setlength{\parsep}{2pt}%
+		\renewcommand{\makelabel}[1]{\hfil##1}%
 	}
-	\item[] % Empty list item to enable indentation
-}{
-	\end{list}
+	\item[\sectionlabel{#1}]%
+}{%
+	\end{list}%
+	\vspace{2pt}%
 }
 
 %----------------------------------------------------------------------------------------
-%	WORK EXPERIENCE FORMATTING
+%	SUBSECTIONS: roles and projects
 %----------------------------------------------------------------------------------------
 
-\newenvironment{rSubsection}[4]{ % 4 parameters: company name, year(s) employed, job title and location
-	\needspace{3\baselineskip} % Ensure at least 3 lines of space before starting subsection
-	\textbf{#1} \hfill {#2} % Bold company name and date to the right
-	\ifthenelse{\equal{#3}{}}{}{ % If the third parameter is empty, don't output the job title and location line
-		\\ % Job title and location on a new line
-		\textit{#3} \hfill \textit{#4} % Output job title and location
+% {company}{dates}{title}{location}
+\newenvironment{rSubsection}[4]{%
+	\needspace{4\baselineskip}%
+	{\bfseries #1}\hfill{\small\color{muted}#2}%
+	\ifthenelse{\equal{#3}{}}{}{%
+		\\[1pt]{\serifitalic\color{ink}#3}\hfill{\small\color{muted}#4}%
 	}%
-	\nopagebreak % Prevent page break after subsection header
-	\smallskip % Vertical whitespace
-	\begin{list}{$\cdot$}{\leftmargin=0em} % \cdot used for bullets, no indentation
-		\setlength{\itemsep}{-0.5em} \vspace{-0.5em} % Reduce vertical spacing between items in the list for a tighter look
-}{
-	\end{list}
-	\vspace{0.5em} % Vertical whitespace after the end of the list
+	\nopagebreak
+	\begin{list}{{\color{dash}---}}{%
+		\setlength{\leftmargin}{1.5em}%
+		\setlength{\labelwidth}{1.2em}%
+		\setlength{\labelsep}{0.3em}%
+		\setlength{\topsep}{3pt}%
+		\setlength{\itemsep}{1pt}%
+		\setlength{\parsep}{0pt}%
+		\renewcommand{\makelabel}[1]{##1\hfil}%
+	}
+}{%
+	\end{list}%
+	\vspace{6pt}%
 }

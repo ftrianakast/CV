@@ -1,15 +1,20 @@
-\documentclass[spanish]{resume} % Use the custom resume.cls style
-\geometry{left=0.75in,top=0.6in,right=0.75in,bottom=0.6in} % Document margins
-\usepackage[spanish]{babel}
+\documentclass{resume}
+
+\usepackage{babel}
+\babelprovide[import, main]{spanish}
 \usepackage{hyperref}
 \hypersetup{
     colorlinks=false,
-    pdfborder={0 0 0}
+    pdfborder={0 0 0},
+    pdftitle={Felipe Triana Castañeda --- CV},
+    pdfauthor={Felipe Triana Castañeda}
 }
 
-\name{Felipe Triana Casta\~neda} % Your name
-\address{Gabriel-Max-Strasse 8 \\ 10245 Berl\'in, Alemania} % Your address
-\address{(+49)~$\cdot$~173~$\cdot$~2677903 \\ ftrianakast@gmail.com \\ \href{https://ftrianakast.github.io/}{ftrianakast.github.io}} % Your phone number and email
+\name{Felipe Triana}
+\nameaccent{Castañeda}
+\role{Staff Software Engineer\addressSep Sistemas distribuidos e IA}
+\address{Gabriel-Max-Strasse 8 \\ 10245 Berl\'in, Alemania}
+\address{(+49)~$\cdot$~173~$\cdot$~2677903 \\ ftrianakast@gmail.com \\ \weblink{https://ftrianakast.github.io/}{ftrianakast.github.io}}
 
 
 \begin{document}
@@ -117,11 +122,12 @@ Bachiller Acad\'emico.
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Iniciativas Personales}
 
-\begin{rSubsection}{Cumbe - Grupo de M\'usica Tradicional Colombiana}{2022 - presente}{Fundador \& M\'usico}{Berl\'in, Alemania}
+\begin{rSubsection}{\weblink{https://cumbe-music.github.io/}{Cumbé} --- Grupo de m\'usica tradicional colombiana}{2022 - presente}{Fundador \& M\'usico}{Berl\'in, Alemania}
 \item Fundaci\'on y presentaciones con ensamble de m\'usica tradicional colombiana en Berl\'in
 \item Toco gaita (flauta colombiana), bandola (instrumento de cuerdas colombiano) y guitarra
 \item Actualmente estudiando ambos instrumentos y armon\'ia musical
 \item Puente entre la herencia cultural colombiana y la diversa escena musical de Berl\'in
+\item Sitio web: \weblink{https://cumbe-music.github.io/}{cumbe-music.github.io}
 \end{rSubsection}
 
 \begin{rSubsection}{Bogot\'a Lambda}{Enero 2016 - Abril 2017}{Coorganizador}{Bogot\'a D.C}
@@ -137,7 +143,7 @@ Bachiller Acad\'emico.
 
 \begin{rSection}{Habilidades t\'ecnicas}
 
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
+\begin{tabular}[t]{ @{} >{\bfseries\raggedright}p{3.4cm} @{\hspace{2ex}} >{\raggedright\arraybackslash}p{\dimexpr\linewidth-3.4cm-2ex\relax} @{} }
 IA \& ML & Integraci\'on de LLM, prompt engineering, desarrollo asistido por IA \\
 Herramientas IA & Claude, ChatGPT, GitHub Copilot (75\%+ flujo de trabajo diario) \\
 Lenguajes de programaci\'on & Java (experto), Scala (experto), Kotlin, Javascript \\
@@ -148,21 +154,12 @@ Mensajer\'ia \& Streaming & Kafka, arquitecturas orientadas a eventos \\
 Infraestructura & Kubernetes, Docker, AWS \\
 Arquitectura & Microservicios, sistemas distribuidos, SOA, DDD, patrones de dise\~no \\
 Herramientas & Git, Maven, SBT, Gradle, npm \\
-\end{tabular}
-
-\end{rSection}
-
-%----------------------------------------------------------------------------------------
-% PROJECT MANAGEMENT SKILLS
-%----------------------------------------------------------------------------------------
-\begin{rSection}{Habilidades de administraci\'on de proyectos}
-
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
 Metodolog\'ias & Scrum, Kanban. \\
-Comunicaci\'on & Buena expresi\'on oral y escrita.
+Comunicaci\'on & Buena expresi\'on oral y escrita. \\
 \end{tabular}
 
 \end{rSection}
+
 
 
 %----------------------------------------------------------------------------------------
@@ -170,7 +167,7 @@ Comunicaci\'on & Buena expresi\'on oral y escrita.
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Idiomas}
 
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
+\begin{tabular}[t]{ @{} >{\bfseries\raggedright}p{3.4cm} @{\hspace{2ex}} >{\raggedright\arraybackslash}p{\dimexpr\linewidth-3.4cm-2ex\relax} @{} }
 Ingl\'es & Fluido (7+ a\~nos trabajando en ingl\'es) \\
 Alem\'an & Nivel intermedio \\
 Espa\~nol & Nativo

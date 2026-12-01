@@ -1,15 +1,20 @@
-\documentclass[spanish]{resume} % Use the custom resume.cls style
-\usepackage[left=0.75in,top=0.6in,right=0.75in,bottom=0.6in]{geometry} % Document margins
-\usepackage[spanish]{babel}
+\documentclass{resume}
+
+\usepackage{babel}
+\babelprovide[import, main]{ngerman}
 \usepackage{hyperref}
 \hypersetup{
     colorlinks=false,
-    pdfborder={0 0 0}
+    pdfborder={0 0 0},
+    pdftitle={Felipe Triana Castañeda --- CV},
+    pdfauthor={Felipe Triana Castañeda}
 }
 
-\name{Felipe Triana Casta\~neda} % Your name
-\address{Gabriel-Max-Strasse 8 \\ 10245 Berlin, Deutschland} % Your address
-\address{(+49)~$\cdot$~173~$\cdot$~2677903 \\ ftrianakast@gmail.com \\ \href{https://ftrianakast.github.io/}{ftrianakast.github.io}} % Your phone number and email
+\name{Felipe Triana}
+\nameaccent{Castañeda}
+\role{Staff Software Engineer\addressSep Verteilte Systeme \& KI}
+\address{Gabriel-Max-Strasse 8 \\ 10245 Berlin, Deutschland}
+\address{(+49)~$\cdot$~173~$\cdot$~2677903 \\ ftrianakast@gmail.com \\ \weblink{https://ftrianakast.github.io/}{ftrianakast.github.io}}
 
 
 \begin{document}
@@ -43,7 +48,7 @@ Staff Software Engineer mit {\"u}ber 12 Jahren Erfahrung in der Entwicklung vert
 % EDUCATION SECTION
 %----------------------------------------------------------------------------------------
 
-\begin{rSection}{Ausvildung}
+\begin{rSection}{Ausbildung}
 
 {\bf Universit{\"a}t der Anden, Bogot\'a D.C} \hfill {\em August 2013} \\
 Systemtechnik \& Informatik \\
@@ -70,7 +75,7 @@ Allgemeine Hochschulreife.
 \end{rSubsection}
 
 \begin{rSubsection}{eBay}{Nov. 2018 - M{\"a}rz 2022}{Senior Software Engineer}{Berlin, Deutschland}
-\item Leitung des technischen Designs und der Implementierung eines Betrugspr{\"a}ventionssystems f{\"u}r die Rewards-Plattform, Schutz von Millionen Nutzern in ganz Europa (2021-2022)
+\item Leitung des technischen Designs und der Implementierung eines Betrugs\-pr{\"a}ventions\-systems f{\"u}r die Rewards-Plattform, Schutz von Millionen Nutzern in ganz Europa (2021-2022)
 \item Co-Leitung der Entwicklung des Rewards Admin Tools, Erm{\"o}glichung skalierbarer Kampagnenverwaltung und -konfiguration f{\"u}r eBay Punkte, Verk{\"a}ufer- und K{\"a}uferpr{\"a}mien (2022)
 \item Aufbau und Wartung von Microservices f{\"u}r die europ{\"a}ische Rewards-Plattform mit Scala und Java, Bedienung von Millionen aktiver Nutzer
 \item Beitr{\"a}ge zu globalen eBay-Initiativen einschlie{\ss}lich Zahlungen, Warenkorb und Checkout
@@ -116,11 +121,12 @@ Allgemeine Hochschulreife.
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Pers{\"o}nliche Initiativen}
 
-\begin{rSubsection}{Cumbe - Kolumbianische Traditionsmusikgruppe}{2022 - heute}{Gr{\"u}nder \& Musiker}{Berlin, Deutschland}
+\begin{rSubsection}{\weblink{https://cumbe-music.github.io/}{Cumbé} --- Kolumbianisches Traditionsmusik-Ensemble}{2022 - heute}{Gr{\"u}nder \& Musiker}{Berlin, Deutschland}
 \item Gr{\"u}ndung und Auff{\"u}hrung mit kolumbianischem Traditionsmusikensemble in Berlin
 \item Spiele Gaita (kolumbianische Fl{\"o}te), Bandola (kolumbianisches Saiteninstrument) und Gitarre
 \item Studiere derzeit beide Instrumente und Musikharmonie
 \item Verbindung des kolumbianischen Kulturerbes mit Berlins vielf{\"a}ltiger Musikszene
+\item Website: \weblink{https://cumbe-music.github.io/}{cumbe-music.github.io}
 \end{rSubsection}
 
 \begin{rSubsection}{Bogot\'a Lambda}{Januar 2016 - April 2017}{Mitorganisator}{Bogot\'a D.C}
@@ -136,10 +142,10 @@ Allgemeine Hochschulreife.
 
 \begin{rSection}{Technische F{\"a}higkeiten}
 
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
+\begin{tabular}[t]{ @{} >{\bfseries\raggedright}p{3.4cm} @{\hspace{2ex}} >{\raggedright\arraybackslash}p{\dimexpr\linewidth-3.4cm-2ex\relax} @{} }
 KI \& ML & LLM-Integration, Prompt Engineering, KI-unterst{\"u}tzte Entwicklung \\
 KI-Tools & Claude, ChatGPT, GitHub Copilot (75\%+ t{\"a}glicher Workflow) \\
-Programmiersprachen & Java (Experte), Scala (Experte), Kotlin, Javascript \\
+Programmier\-sprachen & Java (Experte), Scala (Experte), Kotlin, Javascript \\
 Frameworks & Spring Boot, ZIO, Scalaz, Vavr, NodeJS, ExpressJS \\
 APIs & REST, GraphQL, SOAP \\
 Datenbanken & Oracle, MongoDB, NuDB, PostgreSQL, MySQL, Redis \\
@@ -147,16 +153,6 @@ Messaging \& Streaming & Kafka, ereignisgesteuerte Architekturen \\
 Infrastruktur & Kubernetes, Docker, AWS \\
 Architektur & Microservices, verteilte Systeme, SOA, DDD, Design-Muster \\
 Tools & Git, Maven, SBT, Gradle, npm \\
-\end{tabular}
-
-\end{rSection}
-
-%----------------------------------------------------------------------------------------
-% PROJECT MANAGEMENT SKILLS
-%----------------------------------------------------------------------------------------
-\begin{rSection}{Projektmanagementf{\"a}higkeiten}
-
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
 Methoden & Scrum, XP, TSP. \\
 Kommunikation & Gute m{\"u}ndliche und schriftliche Ausdrucksf{\"a}higkeit.
 \end{tabular}
@@ -164,12 +160,13 @@ Kommunikation & Gute m{\"u}ndliche und schriftliche Ausdrucksf{\"a}higkeit.
 \end{rSection}
 
 
+
 %----------------------------------------------------------------------------------------
 % LANGUAGES
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Sprachen}
 
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
+\begin{tabular}[t]{ @{} >{\bfseries\raggedright}p{3.4cm} @{\hspace{2ex}} >{\raggedright\arraybackslash}p{\dimexpr\linewidth-3.4cm-2ex\relax} @{} }
 Englisch & Flie{\ss}end (7+ Jahre Arbeit in Englisch) \\
 Deutsch & Mittelstufe \\
 Spanisch & Muttersprache
